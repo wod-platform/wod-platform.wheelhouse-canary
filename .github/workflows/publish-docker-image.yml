@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   delivery:
-    uses: wow-two-platform/wow-two-platform.pipelines/.github/workflows/delivery.yml@e134a47a298970bc6c2d504255a935b89b32a40f # after v0.15.0, untagged
+    uses: wow-two-platform/wow-two-platform.pipelines/.github/workflows/delivery.yml@v0.16.0
     with:
       commit: ${{ inputs.commit }}
       # The backend build also builds the Vue app into wwwroot, which the SPA-serving E2E tests read.
