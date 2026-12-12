@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using WheelhouseCanary.Api.Configurations;
-using WoW.Two.Sdk.Beta.Be.Foundation.Configuration.ConfigCheck;
+using WoD.Sdk.Beta.Be.Foundation.Configuration.ConfigCheck;
 
 namespace WheelhouseCanary.Tests.E2E;
 

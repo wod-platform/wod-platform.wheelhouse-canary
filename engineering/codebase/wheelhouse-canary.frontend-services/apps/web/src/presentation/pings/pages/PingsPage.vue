@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import { Button } from '@wow-two-beta/ui-vue/presentation/actions';
-import { Badge, Card } from '@wow-two-beta/ui-vue/presentation/display';
-import { TextInput } from '@wow-two-beta/ui-vue/presentation/forms';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Card, InertPill } from '@wod-sdk-beta/fe/presentation/display';
+import { TextInput } from '@wod-sdk-beta/fe/presentation/forms';
 import { usePings } from '../../../application/pings/UsePings';
 import { useSystemStatus } from '../../../application/system/UseSystemStatus';
 
@@ -25,13 +25,13 @@ async function submit() {
     <header class="flex flex-wrap items-center gap-3">
       <h1 class="text-3xl font-semibold">WheelhouseCanary</h1>
       <div class="contents" aria-label="App version">
-        <Badge>app {{ appVersion }}</Badge>
+        <InertPill>app {{ appVersion }}</InertPill>
       </div>
       <div v-if="status" class="contents" aria-label="API version">
-        <Badge>api {{ status.version }}</Badge>
+        <InertPill>api {{ status.version }}</InertPill>
       </div>
       <div v-if="status && status.label" class="contents" aria-label="Environment">
-        <Badge>{{ status.label }}</Badge>
+        <InertPill>{{ status.label }}</InertPill>
       </div>
     </header>
 

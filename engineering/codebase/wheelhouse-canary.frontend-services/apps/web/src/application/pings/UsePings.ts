@@ -1,5 +1,5 @@
 import { onMounted, onScopeDispose, shallowRef } from 'vue';
-import type { ApiFailure } from '@wow-two-beta/ui-vue/foundation/http';
+import type { ApiFailure } from '@wod-sdk-beta/fe/foundation/http';
 import type { Ping } from '../../domain/pings/Ping';
 import { pingsApi } from '../../integration/pings';
 

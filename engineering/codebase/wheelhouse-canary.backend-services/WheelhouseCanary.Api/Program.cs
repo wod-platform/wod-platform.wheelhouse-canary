@@ -1,5 +1,5 @@
 using WheelhouseCanary.Api.Configurations;
-using WoW.Two.Sdk.Beta.Be.Meta;
+using WoD.Sdk.Beta.Be.Meta;
 
 // Answer a verb, or build, configure and serve the host. `migrate` and `config check` are the be sdk's own: each runs
 // on the built host and exits with its code before any startup work runs.

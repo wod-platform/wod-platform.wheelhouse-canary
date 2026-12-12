@@ -5,6 +5,9 @@
 #   docker compose down -v           once, to remove a PostgreSQL 16 volume from before the move to 18, which 18 cannot use
 #
 # The credentials are local-only; a deployed environment's connection string lives in its Wheelhouse target settings.
+#
+# The build restores from GitHub Packages: export WOD_PACKAGES_TOKEN first (CLAUDE.md); it reaches the image build as the
+# BuildKit secret wod_packages_token and stays out of every layer.
 services:
   database:
     image: postgres:18-alpine
@@ -28,6 +31,8 @@ services:
     build:
       context: ../codebase
       dockerfile: ../deployment/Dockerfile
+      secrets:
+        - wod_packages_token
     command: ["migrate"]
     environment:
       DB_CONNECTION: "Host=database;Database=wheelhouse_canary;Username=canary;Password=canary"
@@ -39,6 +44,8 @@ services:
     build:
       context: ../codebase
       dockerfile: ../deployment/Dockerfile
+      secrets:
+        - wod_packages_token
     ports:
       - "127.0.0.1:8371:8080"
     environment:
@@ -50,5 +57,8 @@ services:
       migrate:
         condition: service_completed_successfully
     mem_limit: 256m
+secrets:
+  wod_packages_token:
+    environment: WOD_PACKAGES_TOKEN
 volumes:
   database:

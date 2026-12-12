@@ -1,11 +1,11 @@
 <Project>
 
   <!--
-    Solution-wide build defaults for every WheelhouseCanary.* project (Clean Architecture, .NET 10).
+    Solution-wide build defaults for every WheelhouseCanary.* project (Clean Architecture, .NET 11).
     Per-project .csproj files stay minimal: they declare only references, not these settings.
   -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -18,7 +18,7 @@
   <!--
     Product version: CI passes X.Y.Z (X.Y from the newest version-track folder, Z from the release tags) as
     APP_VERSION; a local build reports 0.0.0-dev.
-    See wow-two-ws/conventions/development/repo/versioning/versioning.md.
+    See wod-ws/conventions/development/repo/versioning/versioning.md.
   -->
   <PropertyGroup>
     <Version Condition="'$(APP_VERSION)' != ''">$(APP_VERSION)</Version>

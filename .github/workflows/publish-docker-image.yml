@@ -1,5 +1,5 @@
 # Verifies, builds and publishes WheelhouseCanary like every product, through the shared delivery workflow in
-# wow-two-platform.pipelines (current → plan → ci → publish):
+# wod-platform.pipelines (current → plan → ci → publish):
 #   main          → release vX.Y.Z (X.Y from the newest version-track folder), bundle on the GitHub release
 #   other branches → candidate sha-<commit>; trunk only, no dev or test branch
 #   workflow_dispatch → a candidate for one commit that has no build yet
@@ -33,7 +33,12 @@ concurrency:
 
 jobs:
   delivery:
-    uses: wow-two-platform/wow-two-platform.pipelines/.github/workflows/delivery.yml@v0.16.0
+    uses: wod-platform/wod-platform.pipelines/.github/workflows/delivery.yml@v0.18.0
+    # The restores read WoD.* from GitHub Packages (NuGet.config) and the SPA install reads @wod-sdk-beta/* (.npmrc). The
+    # pipelines export the secret to the check jobs and hand it to each image build as the BuildKit secret
+    # wod_packages_token (Dockerfile). Passed by name, so the same call works in any organization.
+    secrets:
+      WOD_PACKAGES_TOKEN: ${{ secrets.WOD_PACKAGES_TOKEN }}
     with:
       commit: ${{ inputs.commit }}
       # The backend build also builds the Vue app into wwwroot, which the SPA-serving E2E tests read.

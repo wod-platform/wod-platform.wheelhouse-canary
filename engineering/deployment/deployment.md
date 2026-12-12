@@ -10,7 +10,7 @@ How WheelhouseCanary ships. Descriptor format: wow-two-ws/conventions/deployment
 
 ## Contract with Wheelhouse
 
-- Image: `ghcr.io/wow-two-platform/wow-two-platform.wheelhouse-canary/canary`, published by `.github/workflows/publish-docker-image.yml` through the shared `delivery.yml@v0.15.0`, which runs the backend and frontend checks first; CI never deploys.
+- Image: `ghcr.io/wod-platform/wod-platform.wheelhouse-canary/canary`, published by `.github/workflows/publish-docker-image.yml` through the shared `delivery.yml@v0.18.0`, which runs the backend and frontend checks first; CI never deploys.
 - Identity: `name`, `description` and `homepage` in `deploy.yml` (pipelines v0.11.0), which Wheelhouse shows; no
   `product/product.json`.
 - Version: `X.Y` from the newest `planning/version-track/v{X.Y}/`; the page, the image tag and `GET /api/system/status` report the same `X.Y.Z`.
@@ -33,6 +33,9 @@ How WheelhouseCanary ships. Descriptor format: wow-two-ws/conventions/deployment
 
 ## Local image check
 
+The build restores from GitHub Packages with the BuildKit secret `wod_packages_token`: export `WOD_PACKAGES_TOKEN` first.
+
 ```bash
-docker build --build-arg APP_VERSION=0.1.99 -f engineering/deployment/Dockerfile -t wheelhouse-canary:local engineering/codebase
+docker buildx build --secret id=wod_packages_token,env=WOD_PACKAGES_TOKEN --build-arg APP_VERSION=0.1.99 \
+  -f engineering/deployment/Dockerfile -t wheelhouse-canary:local engineering/codebase
 ```

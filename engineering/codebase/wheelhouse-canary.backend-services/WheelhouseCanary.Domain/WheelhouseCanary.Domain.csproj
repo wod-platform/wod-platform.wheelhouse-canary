@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <!-- Entity trait interfaces (IKeyedEntity / IHasTableName / ICreationAuditable), transitive from the SDK's Data.Abstractions. -->
-    <PackageReference Include="WoW2.Sdk.Beta.Be" />
+    <!-- Entity trait interfaces (IEntityWithId / IHasTableName / ICreatedTimeAuditable), transitive from the SDK's Data.Abstractions. -->
+    <PackageReference Include="WoD.Sdk.Beta.Be" />
   </ItemGroup>
 
 </Project>

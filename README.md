@@ -20,7 +20,7 @@ engineering/
 
 | Flow | Where |
 |---|---|
-| CI, image build and publish | `.github/workflows/publish-docker-image.yml` → shared `delivery.yml@v0.15.0` (checks, then publish; docs-only pushes run nothing); no deploy job |
+| CI, image build and publish | `.github/workflows/publish-docker-image.yml` → shared `delivery.yml@v0.18.0` (checks, then publish; docs-only pushes run nothing); no deploy job |
 | Release bundle and version | newest `version-track/v{X.Y}`; the page and `GET /api/system/status` report the running version |
 | Per-environment settings | `Canary:Label` and the connection string, from the environment's settings file |
 | Database and migrations | two SQL migrations in `WheelhouseCanary.Persistence/Migrations`, applied by the image's `migrate` step; a deployed boot only verifies them |
@@ -31,6 +31,9 @@ engineering/
 ## Run it (dev)
 
 ```bash
+# Restores read GitHub Packages: export a read:packages token first (CLAUDE.md)
+export WOD_PACKAGES_TOKEN="$(security find-generic-password -a "$USER" -s WOD_PACKAGES_TOKEN -w)"
+
 # Database (loopback 8374; local-only credentials)
 cd engineering/deployment && docker compose up -d database
 

@@ -3,16 +3,16 @@ using WheelhouseCanary.Application.Pings.Repositories;
 using WheelhouseCanary.Infrastructure;
 using WheelhouseCanary.Persistence.DataContexts;
 using WheelhouseCanary.Persistence.Repositories;
-using WoW.Two.Sdk.Beta.Be.Data;
-using WoW.Two.Sdk.Beta.Be.Data.Migrations.Bespoke;
-using WoW.Two.Sdk.Beta.Be.Foundation.Configuration.ConfigCheck;
-using WoW.Two.Sdk.Beta.Be.Foundation.Options;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.ExceptionHandling;
-using WoW.Two.Sdk.Beta.Be.Mediator.Logging;
-using WoW.Two.Sdk.Beta.Be.Mediator.Validation;
-using WoW.Two.Sdk.Beta.Be.Observability.HealthChecks;
-using WoW.Two.Sdk.Beta.Be.Web.Json;
+using WoD.Sdk.Beta.Be.Data;
+using WoD.Sdk.Beta.Be.Data.Migrations.Bespoke;
+using WoD.Sdk.Beta.Be.Foundation.Configuration.ConfigCheck;
+using WoD.Sdk.Beta.Be.Foundation.Options;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.ExceptionHandling;
+using WoD.Sdk.Beta.Be.Mediator.Logging;
+using WoD.Sdk.Beta.Be.Mediator.Validation;
+using WoD.Sdk.Beta.Be.Observability.HealthChecks;
+using WoD.Sdk.Beta.Be.Web.Json;
 
 namespace WheelhouseCanary.Api.Configurations;
 

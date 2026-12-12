@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../../conventions/deployment/descriptor/deploy.schema.json
 # What this product deploys: its sites, its services, how each builds, what changes it and which paths it serves.
-# Format and rules: wow-two-ws/conventions/deployment/descriptor/deploy-descriptor.md. Hostnames, secrets and
+# Format and rules: wod-ws/conventions/deployment/descriptor/deploy-descriptor.md. Hostnames, secrets and
 # environments live in Wheelhouse targets, never here. Paths are relative to engineering/.
 #
 # WheelhouseCanary is the sample app Wheelhouse deploys to its own dev and prod environments to prove every
@@ -10,7 +10,7 @@ product: wheelhousecanary
 # What Wheelhouse and every other reader call it (pipelines v0.11.0); it replaced product/product.json.
 name: Wheelhouse Canary
 description: The sample app Wheelhouse deploys to dev and prod to prove every deployment flow before a release.
-homepage: https://github.com/wow-two-platform/wow-two-platform.wheelhouse-canary
+homepage: https://github.com/wod-platform/wod-platform.wheelhouse-canary
 platform: linux/amd64
 # Dev runs as .NET Development, prod as Production; the IDE run's database lives in appsettings.Local.json.
 dotnetEnvironment: true

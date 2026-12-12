@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using WheelhouseCanary.Domain.Pings.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore;
 
 namespace WheelhouseCanary.Persistence.DataContexts;
 

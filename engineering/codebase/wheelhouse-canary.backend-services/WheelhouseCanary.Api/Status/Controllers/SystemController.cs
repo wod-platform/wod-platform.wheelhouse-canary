@@ -2,7 +2,7 @@ using System.Reflection;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WheelhouseCanary.Api.Status.Models;
-using WoW.Two.Sdk.Beta.Be.Web.Contracts;
+using WoD.Sdk.Beta.Be.Web.Contracts;
 
 namespace WheelhouseCanary.Api.Status.Controllers;
 
